@@ -107,9 +107,26 @@ class ReleaseReadinessStaticTests(unittest.TestCase):
                          "git/ref/tags/$TAG", "SHA256SUMS.txt"):
             self.assertIn(required, workflow)
         self.assertNotRegex(workflow, r"(?m)^\s*npm publish\b")
+
+    def test_v201_publisher_is_exact_sha_gated_and_github_only(self):
+        workflow = (ROOT / ".github/workflows/release-stable-2.0.1.yml").read_text(encoding="utf-8")
+        for required in ("github.event.workflow_run.event == 'push'",
+                         "github.event.workflow_run.conclusion == 'success'",
+                         "Publish Blender MCP Master v2.0.1",
+                         "steps.release.outputs.authorized == 'true'",
+                         "actions/runs?head_sha=$RELEASE_SHA",
+                         "npm-package.yml", "release-readiness.yml", "godot-import-smoke.yml",
+                         "git archive", "scripts/clean_install_smoke.py",
+                         "docs/release-notes-2.0.1.md", 'gh release create "$TAG"',
+                         "git/ref/tags/$TAG", "SHA256SUMS.txt"):
+            self.assertIn(required, workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s*npm publish\b")
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
-        self.assertEqual((package["version"], lock["version"], lock["packages"][""]["version"]), ("2.0.0",) * 3)
+        self.assertEqual((package["version"], lock["version"], lock["packages"][""]["version"]), ("2.0.1",) * 3)
+        notes = (ROOT / "docs/release-notes-2.0.1.md").read_text(encoding="utf-8")
+        self.assertIn("pose-based deformation", notes)
+        self.assertIn("merge-by-distance", notes)
 
     def test_release_evidence_does_not_fabricate_agent_or_engine_pass(self):
         evidence = (ROOT / "docs/RELEASE-1.0-EVIDENCE.md").read_text(encoding="utf-8")

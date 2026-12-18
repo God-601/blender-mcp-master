@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.1 (2026-12-18) — authored mesh-boundary preservation
+
+- Preserve material, seam, sharp, UV and normal boundaries during balanced
+  limited dissolve while still removing unmarked coplanar edges.
+- Add regression coverage for authored boundaries, source-mesh preservation
+  and deformation-dependent meshes.
+- Update vulnerable transitive npm dependencies to patched releases.
+- This maintenance release does not complete the planned 2.2 visual,
+  bevelled-asset or pose-based acceptance cases.
+- See the [release notes](docs/release-notes-2.0.1.md) for installation and
+  verification scope.
+
 ## 2.0.0 (2026-11-13) — specialist workflows, recoverable edits and scoped validation
 
 - Consolidates modeling, retopology, optimization, UV, materials, export and
