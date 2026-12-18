@@ -47,14 +47,14 @@ the scope of verified behavior.
 
 **1. Install the stable skill**
 
-**[Download v2.0.0 · Installable ZIP](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.0/blender-mcp-master-2.0.0.zip)**
+**[Download v2.0.1 · Installable ZIP](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.1/blender-mcp-master-2.0.1.zip)**
 
-Get [SHA256SUMS.txt](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.0/SHA256SUMS.txt) from the same release, verify the hash, extract the ZIP and copy its inner `blender-mcp-master` folder to your agent's skills directory. Full [Windows and agent setup instructions](docs/QUICKSTART.md).
+Get [SHA256SUMS.txt](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.1/SHA256SUMS.txt) from the same release, verify the hash, extract the ZIP and copy its inner `blender-mcp-master` folder to your agent's skills directory. Full [Windows and agent setup instructions](docs/QUICKSTART.md).
 
 With a current Skills CLI, pin the same release tag:
 
 ```bash
-npx skills add God-601/blender-mcp-master@v2.0.0 --skill blender-mcp-master -g
+npx skills add God-601/blender-mcp-master@v2.0.1 --skill blender-mcp-master -g
 ```
 
 **2. Set up Blender control separately**
@@ -67,7 +67,7 @@ Connect a compatible Blender-control MCP and its addon; discover the actual tool
 Start the optional read-only MCP resource server from the stable GitHub tag:
 
 ```bash
-npx -y "github:God-601/blender-mcp-master#v2.0.0"
+npx -y "github:God-601/blender-mcp-master#v2.0.1"
 ```
 
 Configure Blender scene control separately.
@@ -92,7 +92,7 @@ model run needs authentication. Cursor, OpenCode and Kilo Code lack a recorded
 end-to-end run. The controlled benchmark used 6.236% more tokens with the skill
 across 15 trials per arm. [Benchmark results](docs/V2-CAMPAIGN-2026-11-08.md).
 
-See the [v2.0.0 release notes](docs/release-notes-2.0.md),
+See the [v2.0.1 release notes](docs/release-notes-2.0.1.md),
 [game export guidance](references/game-ready-export.md), and the
 [v1.5–1.9 milestone status](docs/V1.5-V2.0-MILESTONES.md).
 
@@ -163,8 +163,8 @@ Some tests require a compatible `bpy` runtime. Passing tests is not proof of art
 
 **Uma skill para agentes de IA modelarem no Blender com método e evidências.** Ajuda a planejar, modelar, verificar topologia, UVs, materiais PBR e preparar assets para jogos. Ela orienta o agente; não instala nem substitui o Blender-control MCP.
 
-- **Instale a v2.0.0 pelo** [ZIP da release](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.0/blender-mcp-master-2.0.0.zip) ou com `npx skills add God-601/blender-mcp-master@v2.0.0 --skill blender-mcp-master -g`.
-- **Servidor de recursos opcional** de somente leitura via `npx -y "github:God-601/blender-mcp-master#v2.0.0"`.
+- **Instale a v2.0.1 pelo** [ZIP da release](https://github.com/God-601/blender-mcp-master/releases/download/v2.0.1/blender-mcp-master-2.0.1.zip) ou com `npx skills add God-601/blender-mcp-master@v2.0.1 --skill blender-mcp-master -g`.
+- **Servidor de recursos opcional** de somente leitura via `npx -y "github:God-601/blender-mcp-master#v2.0.1"`.
 - **Configurar:** conectar separadamente um Blender-control MCP. Veja o [guia para Windows e agentes](docs/QUICKSTART.md).
 - **Fluxo:** esclarecer → planejar → modelar → inspecionar → corrigir → relatar o que foi verificado.
 - **Aprofundar:** [documentação oficial](references/official-blender-documentation.md) · [verificação e recuperação](references/evidence-first-workflow.md) · [padrões profissionais](references/professional-modeling-standards.md).
@@ -180,7 +180,7 @@ ferramentas reais do Blender; a ponte de revisão Codex é somente leitura.
 [Contrato e uso](references/specialist-orchestration.md) ·
 [Evidências e pendências](docs/V2-EVIDENCE.md).
 
-[Notas da v2.0.0](docs/release-notes-2.0.md) · [Roadmap 2.0](docs/ROADMAP-V2.md) · [Guia Roblox Studio](integrations/roblox/README.md)
+[Notas da v2.0.1](docs/release-notes-2.0.1.md) · [Roadmap 2.0](docs/ROADMAP-V2.md) · [Guia Roblox Studio](integrations/roblox/README.md)
 
 <p align="center">
   <a href="LICENSE">MIT License</a> ·

@@ -7,13 +7,13 @@ Blender-control MCP and Blender addon.
 
 ## Windows: install the Agent Skill from ZIP
 
-1. Open [the v2.0.0 release](https://github.com/God-601/blender-mcp-master/releases/tag/v2.0.0)
-   and download `blender-mcp-master-2.0.0.zip` and `SHA256SUMS.txt`
+1. Open [the v2.0.1 release](https://github.com/God-601/blender-mcp-master/releases/tag/v2.0.1)
+   and download `blender-mcp-master-2.0.1.zip` and `SHA256SUMS.txt`
    from the same tagged release.
 2. Verify the SHA256 against the checksum file (PowerShell):
 
    ```powershell
-   (Get-FileHash .\blender-mcp-master-2.0.0.zip -Algorithm SHA256).Hash
+   (Get-FileHash .\blender-mcp-master-2.0.1.zip -Algorithm SHA256).Hash
    ```
 
    Compare the printed hash with the ZIP's entry in `SHA256SUMS.txt`.
@@ -22,7 +22,7 @@ Blender-control MCP and Blender addon.
 3. Extract the ZIP:
 
    ```powershell
-   Expand-Archive .\blender-mcp-master-2.0.0.zip -DestinationPath .\blender-release
+   Expand-Archive .\blender-mcp-master-2.0.1.zip -DestinationPath .\blender-release
    ```
 
 4. Copy the **inner** `blender-mcp-master` folder to a skills root supported by
@@ -47,10 +47,10 @@ Blender-control MCP and Blender addon.
    replacing the folder. The ZIP contains source scripts, not an executable
    Blender addon.
 
-## Install v2.0.0 using Skills CLI
+## Install v2.0.1 using Skills CLI
 
 ```powershell
-npx skills add God-601/blender-mcp-master@v2.0.0 --skill blender-mcp-master -g
+npx skills add God-601/blender-mcp-master@v2.0.1 --skill blender-mcp-master -g
 ```
 
 The [current Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
@@ -62,7 +62,7 @@ works without Node.js. An unpinned GitHub source follows the default branch.
 Start the server from the stable GitHub tag:
 
 ```powershell
-npx -y "github:God-601/blender-mcp-master#v2.0.0"
+npx -y "github:God-601/blender-mcp-master#v2.0.1"
 ```
 
 Configure that command in the agent's **MCP server config** as a stdio server
