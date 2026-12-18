@@ -22,10 +22,9 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
       GH_REPO: ${{ github.repository }}
-      GH_TOKEN: ${{ github.token }}
       RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
       TAG: v2.0.1
       ZIP_NAME: blender-mcp-master-2.0.1.zip
@@ -44,6 +43,8 @@ jobs:
           fi
       - name: Verify the authorized source and same-SHA CI
         if: steps.release.outputs.authorized == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -57,10 +58,18 @@ jobs:
           lock = json.loads(Path('package-lock.json').read_text())
           assert (package['version'], lock['version'], lock['packages']['']['version']) == ('2.0.1',) * 3
           PY
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 300); do
             runs=$(gh api "repos/$GH_REPO/actions/runs?head_sha=$RELEASE_SHA&event=push&branch=main&per_page=100")
             waiting=0
+            missing=0
             for workflow in 'npm-package.yml' 'release-readiness.yml' 'godot-import-smoke.yml'; do
+              has_run=$(jq -r --arg path ".github/workflows/$workflow" --arg sha "$RELEASE_SHA" '
+                any(.workflow_runs[]; .path == $path and .head_sha == $sha and .head_branch == "main" and .event == "push")' <<< "$runs")
+              if [ "$has_run" != "true" ]; then
+                waiting=1
+                missing=1
+                continue
+              fi
               conclusion=$(jq -r --arg path ".github/workflows/$workflow" --arg sha "$RELEASE_SHA" '
                 [.workflow_runs[] | select(.path == $path and .head_sha == $sha and .head_branch == "main" and .event == "push")]
                 | sort_by(.run_number) | last | .conclusion // "pending"' <<< "$runs")
@@ -72,8 +81,12 @@ jobs:
             done
             if [ "$waiting" -eq 0 ]; then exit 0; fi
             sleep 10
+            if [ "$attempt" -eq 300 ] && [ "$missing" -eq 1 ]; then
+              echo "::error::A required same-SHA workflow did not start for $RELEASE_SHA"
+              exit 1
+            fi
           done
-          echo "::error::Same-SHA checks did not finish"
+          echo "::error::Same-SHA checks did not finish within the release timeout"
           exit 1
       - name: Build and test the final standalone ZIP
         if: steps.release.outputs.authorized == 'true'
@@ -87,6 +100,8 @@ jobs:
           python3 scripts/clean_install_smoke.py "dist/$ZIP_NAME" dist/SHA256SUMS.txt --report dist/clean-install-report.json
       - name: Publish the verified ZIP on GitHub
         if: steps.release.outputs.authorized == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail

@@ -114,13 +114,20 @@ class ReleaseReadinessStaticTests(unittest.TestCase):
                          "github.event.workflow_run.conclusion == 'success'",
                          "Publish Blender MCP Master v2.0.1",
                          "steps.release.outputs.authorized == 'true'",
+                         "RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}",
+                         'git rev-parse HEAD)" = "$RELEASE_SHA"',
+                         'branches/main" --jq \'.commit.sha\')" = "$RELEASE_SHA"',
                          "actions/runs?head_sha=$RELEASE_SHA",
                          "npm-package.yml", "release-readiness.yml", "godot-import-smoke.yml",
+                         "timeout-minutes: 60", "seq 1 300",
+                         "A required same-SHA workflow did not start",
                          "git archive", "scripts/clean_install_smoke.py",
                          "docs/release-notes-2.0.1.md", 'gh release create "$TAG"',
                          "git/ref/tags/$TAG", "SHA256SUMS.txt"):
             self.assertIn(required, workflow)
         self.assertNotRegex(workflow, r"(?m)^\s*npm publish\b")
+        self.assertNotRegex(workflow, r"(?m)^      GH_TOKEN:")
+        self.assertEqual(workflow.count("GH_TOKEN: ${{ github.token }}"), 2)
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
         self.assertEqual((package["version"], lock["version"], lock["packages"][""]["version"]), ("2.0.1",) * 3)
