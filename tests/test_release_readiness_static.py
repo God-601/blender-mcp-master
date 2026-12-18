@@ -119,8 +119,8 @@ class ReleaseReadinessStaticTests(unittest.TestCase):
                          'branches/main" --jq \'.commit.sha\')" = "$RELEASE_SHA"',
                          "actions/runs?head_sha=$RELEASE_SHA",
                          "npm-package.yml", "release-readiness.yml", "godot-import-smoke.yml",
-                         "timeout-minutes: 60", "seq 1 300",
-                         "A required same-SHA workflow did not start",
+                         "timeout-minutes: 60", "seq 1 300", '"$attempt" -ge 12',
+                         "A required same-SHA workflow did not start within the startup grace period",
                          "git archive", "scripts/clean_install_smoke.py",
                          "docs/release-notes-2.0.1.md", 'gh release create "$TAG"',
                          "git/ref/tags/$TAG", "SHA256SUMS.txt"):

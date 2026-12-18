@@ -80,11 +80,11 @@ jobs:
               esac
             done
             if [ "$waiting" -eq 0 ]; then exit 0; fi
-            sleep 10
-            if [ "$attempt" -eq 300 ] && [ "$missing" -eq 1 ]; then
-              echo "::error::A required same-SHA workflow did not start for $RELEASE_SHA"
+            if [ "$missing" -eq 1 ] && [ "$attempt" -ge 12 ]; then
+              echo "::error::A required same-SHA workflow did not start within the startup grace period for $RELEASE_SHA"
               exit 1
             fi
+            sleep 10
           done
           echo "::error::Same-SHA checks did not finish within the release timeout"
           exit 1
